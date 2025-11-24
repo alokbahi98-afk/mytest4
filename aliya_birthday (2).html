@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Aliya 🎉</title>
+<style>
+  :root{ --bg:#0b1220; --card:#0f1724; --accent:#ff6b9f; --text:#f7f7fb; }
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Helvetica,Arial,sans-serif;background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(255,107,159,0.06), transparent 8%),
+    radial-gradient(1000px 500px at 90% 90%, rgba(155,83,255,0.04), transparent 10%),
+    var(--bg); color:var(--text); display:flex; align-items:center; justify-content:center;}
+  .stage{width:100%;max-width:900px;padding:28px; box-sizing:border-box; text-align:center;}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border:1px solid rgba(255,255,255,0.04); border-radius:16px; padding:28px; box-shadow:0 10px 40px rgba(2,6,23,0.6);}
+  h1{margin:8px 0 4px;font-size:28px;letter-spacing:0.2px}
+  p.lead{margin:6px 0 18px;opacity:0.9}
+  .open-btn{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff9fb8);
+           color:#111;font-weight:700;text-decoration:none;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(255,107,159,0.12)}
+  /* popup */
+  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,6,12,0.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .modal{background:linear-gradient(180deg, #0b1020, #0b1324);border-radius:12px;padding:18px 20px;max-width:540px;width:92%;text-align:left;border:1px solid rgba(255,255,255,0.03)}
+  .modal h2{margin:0 0 6px}
+  .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),#ffb3c9);color:#111}
+  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+  /* tree scene */
+  .scene{position:relative;height:360px; margin-top:18px; overflow:hidden; border-radius:10px; background:
+    linear-gradient(180deg,#07101b 0%, #071426 60%, #071627 100%); box-shadow:inset 0 40px 80px rgba(0,0,0,0.4);}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,#06111a,#041018);border-top-left-radius:18px;border-top-right-radius:18px}
+  /* stylized tree */
+  .tree{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;width:220px;height:320px;pointer-events:none}
+  .trunk{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:40px;height:120px;background:linear-gradient(180deg,#432a18,#2b160a);border-radius:12px}
+  .branch{position:absolute;bottom:90px;left:50%;transform-origin:left bottom}
+  .canopy{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;width:300px;height:220px;border-radius:50%;background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.03), transparent 10%),
+    radial-gradient(circle at 70% 70%, rgba(255,255,255,0.02), transparent 14%),
+    linear-gradient(180deg,#ffdeeb 0%, #ffd3e8 30%, #ffc0da 55%, #ffb3d1 75%);}
+  .heart{position:absolute;width:20px;height:18px; transform:translate(-50%,-50%) rotate(-20deg); opacity:0; animation:pop 2s ease forwards; pointer-events:none}
+  .heart:before,.heart:after{content:"";position:absolute;width:12px;height:20px;border-radius:12px;background:conic-gradient(from 180deg at 50% 50%, #ff6b9f, #ff9fb8);top:0;left:4px}
+  .heart:before{transform:rotate(-45deg);left:0}
+  .heart:after{transform:rotate(45deg);right:0;left:auto}
+  @keyframes pop{
+    0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0}
+    30%{opacity:1; transform:translate(-50%,-50%) scale(1.05) rotate(-20deg)}
+    100%{transform:translate(-50%,-80%) scale(0.85) rotate(-20deg);opacity:1}
+  }
+  /* falling petals/hearts */
+  .petal{position:absolute; width:14px; height:12px; opacity:0.85; pointer-events:none; transform-origin:center; animation:fall linear infinite}
+  @keyframes fall{ to { transform: translateY(700px) rotate(360deg); opacity:0.9 } }
+  /* small text area for message */
+  .message-box{margin-top:14px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)}
+  .credits{opacity:0.5;font-size:13px;margin-top:8px}
+  /* responsive */
+  @media (max-width:520px){ .scene{height:300px} .tree{width:180px} .trunk{width:34px;height:100px} }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card" role="main" aria-live="polite">
+    <h1>Happy Birthday, Aliya 🎂</h1>
+    <p class="lead">A tiny surprise page made for <strong>Aliya</strong> — open the popup to send love 🌸</p>
+    <button class="open-btn" id="openBtn">Open Birthday Surprise</button>
+
+    <div class="scene" aria-hidden="false" id="scene">
+      <div class="tree" id="tree">
+        <div class="trunk"></div>
+        <div class="canopy" id="canopy"></div>
+      </div>
+      <div class="ground"></div>
+    </div>
+
+    <div class="message-box" id="messageBox" aria-hidden="true" style="display:none">
+      <strong>Message:</strong>
+      <div id="msgText" style="margin-top:8px">...</div>
+      <div class="credits">Tip: Click the popup buttons to switch messages and trigger the cherry-heart animation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- popup -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+  <div class="modal">
+    <h2 id="popupTitle">Choose your birthday wish for Aliya</h2>
+    <p>Pick one of the options below — the tree will bloom with hearts when you send the wish.</p>
+    <div class="buttons">
+      <button class="btn primary" id="wish1">Wish: "Happy Birthday Aliya chan ✨"</button>
+      <button class="btn secondary" id="wish2">Funny: "Alya chan ✨ also known as tharki ❤️‍🩹✨ wishes you a very happiest birthday 🎂"</button>
+      <button class="btn" id="closePopup" style="margin-left:auto">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  const openBtn = document.getElementById('openBtn');
+  const wish1 = document.getElementById('wish1');
+  const wish2 = document.getElementById('wish2');
+  const closePopup = document.getElementById('closePopup');
+  const msgText = document.getElementById('msgText');
+  const messageBox = document.getElementById('messageBox');
+  const tree = document.getElementById('tree');
+  const canopy = document.getElementById('canopy');
+
+  function showOverlay(){ overlay.classList.add('show'); overlay.focus(); }
+  function hideOverlay(){ overlay.classList.remove('show'); }
+
+  openBtn.addEventListener('click', showOverlay);
+  closePopup.addEventListener('click', hideOverlay);
+
+  // auto-open on load
+  window.addEventListener('load', ()=> {
+    setTimeout(showOverlay, 700);
+  });
+
+  // Helper to create heart element at random positions on canopy
+  function spawnHearts(count=14){
+    // clear previous small hearts
+    const old = document.querySelectorAll('.heart');
+    old.forEach(n=>n.remove());
+
+    for(let i=0;i<count;i++){
+      const h = document.createElement('div');
+      h.className='heart';
+      // random position inside canopy box
+      const x = 40 + Math.random()*220;
+      const y = 30 + Math.random()*110;
+      h.style.left = x + 'px';
+      h.style.bottom = y + 'px';
+      // stagger animation delay
+      h.style.animationDelay = (Math.random()*1.2)+'s';
+      h.style.opacity = 0;
+      canopy.appendChild(h);
+      // remove after animation ends to keep DOM clean
+      setTimeout(()=>{ h.style.transition='opacity .6s'; h.style.opacity='0'; setTimeout(()=>h.remove(),1200); }, 3000 + Math.random()*2000);
+    }
+    // spawn falling petals/hearts
+    spawnPetals(16);
+  }
+
+  function spawnPetals(count=18){
+    // clean old petals occasionally
+    const existing = document.querySelectorAll('.petal');
+    if(existing.length>120) existing.forEach(n=>n.remove());
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      // style as small heart-ish petals using background
+      const size = 8 + Math.random()*16;
+      p.style.width = size + 'px';
+      p.style.height = (size*0.9)+'px';
+      p.style.left = (20 + Math.random()*76) + '%';
+      p.style.top = (-20 - Math.random()*10) + '%';
+      p.style.opacity = 0.9;
+      p.style.borderRadius = '50% 50% 50% 20%';
+      p.style.background = 'linear-gradient(180deg,#ff8fb0,#ffb6d0)';
+      p.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+      p.style.animationDuration = (5 + Math.random()*6) + 's';
+      p.style.animationDelay = (Math.random()*1.2)+'s';
+      document.getElementById('scene').appendChild(p);
+      // remove later
+      setTimeout(()=>p.remove(), 11000);
+    }
+  }
+
+  function sendWish(text){
+    msgText.innerText = text;
+    messageBox.style.display = 'block';
+    messageBox.setAttribute('aria-hidden','false');
+    // bloom tree: add many hearts
+    spawnHearts(18);
+    hideOverlay();
+  }
+
+  wish1.addEventListener('click', ()=> sendWish("Happy Birthday, Aliya chan ✨ — born 2009. Much love! 🎉"));
+  wish2.addEventListener('click', ()=> sendWish("Alya chan ✨ also known as tharki ❤️‍🩹✨ wishes you a very happiest birthday 🎂"));
+
+  // Accessibility: close overlay with Escape
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') hideOverlay(); });
+
+  // Make it feel ephemeral: warn user and offer to download the page
+  // (Note: page is self-contained; to keep it private, download and share the file.)
+</script>
+</body>
+</html>
